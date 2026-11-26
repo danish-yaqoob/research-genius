@@ -1,0 +1,28 @@
+services:
+  research-genius:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      QWEN_BASE_URL: ${QWEN_BASE_URL:-}
+      LOCAL_BASE_URL: ${LOCAL_BASE_URL:-}
+      LOCAL_API_KEY: ${LOCAL_API_KEY:-}
+      COMPATIBLE_BASE_URL: ${COMPATIBLE_BASE_URL:-}
+      COMPATIBLE_API_KEY: ${COMPATIBLE_API_KEY:-}
+      OPENALEX_API_KEY: ${OPENALEX_API_KEY:-}
+      SEMANTIC_SCHOLAR_API_KEY: ${SEMANTIC_SCHOLAR_API_KEY:-}
+      CROSSREF_MAILTO: ${CROSSREF_MAILTO:-}
+    volumes:
+      - research-data:/data
+      - type: bind
+        source: ${RG_DOCKER_MODEL_CONFIG:-./models.example.json}
+        target: /config/models.json
+        read_only: true
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  research-data:

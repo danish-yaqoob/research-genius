@@ -1,0 +1,11 @@
+{
+  "models": {
+    "openai-math": {"provider":"openai","model":"replace-with-openai-model","capabilities":["mathematics","structured output"],"tools":null},
+    "anthropic-review": {"provider":"anthropic","model":"replace-with-anthropic-model","capabilities":["review"],"strengths":"Set based on your evaluations."},
+    "deepseek-math": {"provider":"deepseek","model":"replace-with-deepseek-model","capabilities":["mathematics"]},
+    "qwen-literature": {"provider":"qwen","model":"replace-with-qwen-model","base_env":"QWEN_BASE_URL","capabilities":["multilingual text"]},
+    "local-math": {"provider":"local","model":"replace-with-local-model","base_env":"LOCAL_BASE_URL","capabilities":["mathematics"]},
+    "other-model": {"provider":"compatible","model":"replace-with-compatible-model","base_env":"COMPATIBLE_BASE_URL","max_tokens_field":"max_tokens"}
+  },
+  "routes": {"lead":["openai-math"],"verification":["anthropic-review"],"literature":["qwen-literature"],"reasoning":["openai-math","deepseek-math"]}
+}

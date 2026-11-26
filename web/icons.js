@@ -1,0 +1,31 @@
+const paths = {
+  orbit: '<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  lanes: '<rect x="9" y="2.5" width="6" height="5" rx="1"/><path d="M12 7.5v9m-7 0v-5h14v5"/><rect x="2.5" y="16.5" width="5" height="5" rx="1"/><rect x="9.5" y="16.5" width="5" height="5" rx="1"/><rect x="16.5" y="16.5" width="5" height="5" rx="1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  book: '<path d="M5 4h14v16H7a2 2 0 0 1-2-2V4Zm0 13a2 2 0 0 1 2-2h12M9 8h6m-6 3h4"/>',
+  activity: '<path d="M2 12h5l3-7 4 14 3-7h5"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="m10 3-.7 2.3-2 .9-2.3-.7L3 8l1.7 1.7-.2 2.4L3 14l2 3 2.3-.5 2 1 .7 2.5h4l.7-2.5 2-1 2.3.5 2-3-1.5-1.9-.2-2.4L21 8l-2-2.5-2.3.7-2-.9L14 3z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  play: '<path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/>',
+  pause: '<path d="M9 5v14m6-14v14" stroke-width="2.5"/>',
+  chevron: '<path d="m9 6 6 6-6 6"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  decision: '<path d="M8 4H5a1 1 0 0 0-1 1v15h16V5a1 1 0 0 0-1-1h-3"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m8 13 2.4 2.4L16 10"/>',
+  spark: '<path d="M12 2c.9 5.7 4.3 9.1 10 10-5.7.9-9.1 4.3-10 10-.9-5.7-4.3-9.1-10-10 5.7-.9 9.1-4.3 10-10Z"/>',
+  cycle: '<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a7.3 7.3 0 0 1 12.3-3L20 12M4 12l2.7 6A7.3 7.3 0 0 0 19 15"/>',
+  flask: '<path d="M9 3h6m-5 0v6l-5.5 8.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3.5L14 9V3M7.5 14h9"/>',
+  bars: '<path d="M4 20h17M7 17v-4m5 4V9m5 8V5"/>',
+  math: '<path d="M18 5H6l7 7-7 7h12"/>',
+  search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>',
+  filter: '<path d="M4 7h16M7 12h10m-7 5h4"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+  external: '<path d="M14 4h6v6m0-6-9 9m7 0v7H4V6h7"/>',
+  branch: '<path d="M7 6v12m0-6h6a4 4 0 0 0 4-4V6"/><circle cx="7" cy="4.5" r="2"/><circle cx="17" cy="4.5" r="2"/><circle cx="7" cy="19.5" r="2"/>',
+  shield: '<path d="M12 22s7-3.5 7-9V5l-7-3-7 3v8c0 5.5 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/>'
+};
+export const icon = (name, size = 18) => '<svg aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' + (paths[name] || paths.spark) + '</svg>';
+

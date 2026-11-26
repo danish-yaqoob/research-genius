@@ -1,0 +1,8 @@
+{
+  "title": "Collatz stopping-time patterns",
+  "question": "How do total stopping times and peak values of the Collatz map vary across positive integers up to 10000?",
+  "constraints": "Count steps until the first occurrence of 1. Record the step limit and classify unresolved cases separately. Include 1, odd seeds, and powers of two. Treat all conclusions as finite-sample findings.",
+  "domain": "mathematics",
+  "mode": "demo",
+  "lanes": 5
+}
