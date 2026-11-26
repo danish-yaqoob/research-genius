@@ -4,17 +4,39 @@
 
 ResearchGenius is a local, human-directed mathematics research workspace. A lead agent proposes independent lanes. Specialists develop hypotheses, inspect arguments, look for counterexamples, and propose experiments. The researcher approves the initial plan and directs the work between rounds.
 
-## Start the demo
+## Quick start
 
-Requires Python 3.11 or newer. From the repository root, run:
+You need Python 3.11 or newer and a web browser. Use Git to clone the repository, or download and extract the [source ZIP](https://github.com/danish-yaqoob/research-genius/archive/refs/heads/main.zip).
 
 ```sh
+git clone https://github.com/danish-yaqoob/research-genius.git
+cd research-genius
+```
+
+From the directory containing this README, start the server.
+
+**Windows (PowerShell)**
+
+```powershell
+python --version
 python -m app.server
 ```
 
-Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The application creates a SQLite database in `data/` on first launch. The bundled prime gap example opens with ten lanes, a completed first round, and three proposals. No package installation, Docker runtime, model credentials, or network access is required for the demo.
+If your Python installation uses the Windows launcher, replace `python` with `py -3`.
 
-For an empty workspace, run `python -m app.server --no-seed` against a fresh database. To use another database, pass `--db /path/to/research.sqlite3`.
+**macOS or Linux**
+
+```sh
+python3 --version
+python3 -m app.server
+```
+
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The prime gap demo opens with ten lanes, a completed round, and three proposals. The demo works offline with Python's standard library. Press **Ctrl+C** in the terminal to stop the server.
+
+- **Port already in use?** Add `--port 8766` to the launch command and open [http://127.0.0.1:8766](http://127.0.0.1:8766).
+- **Where is my data?** The default database is `data/research.sqlite3` inside the repository. Restarting the server reopens it. Use **Export history** for a portable JSON snapshot.
+- **Want an empty workspace?** Add `--no-seed --db data/my-research.sqlite3` and use a new database file.
+- **Prefer a container?** See [Docker Compose](#docker-compose).
 
 ### Try a full round
 
@@ -60,9 +82,10 @@ Project settings cover maximum total lanes, lane concurrency, rounds, calls, tok
 
 ## Live model configuration
 
-1. Copy `models.example.json` to `models.json`. Replace placeholder model identifiers with models available on your accounts. Remove unused aliases and their routes when appropriate.
-2. Set the applicable credentials in your shell or service environment. The server reads environment variables from the process. For a local shell launch, export variables directly. Docker Compose reads `.env`.
-3. Restart the server. Choose **Live · providers** when creating a project and select an available lead alias. Review the plan before approving it. In **Model settings**, use comma-separated aliases to route a specialist to multiple models for comparative output. Empty role fields inherit configured routes, with the lead as the final fallback.
+1. Copy `models.example.json` to `models.json` with `Copy-Item models.example.json models.json` in PowerShell or `cp models.example.json models.json` on macOS/Linux. Set a model identifier available to you for each alias you use. For a single-model setup, keep one alias and set `routes.lead` to an array containing it. Remove the unused role routes so specialists inherit the lead model.
+2. Set the provider's key in the shell where you launch ResearchGenius. For example, use `$env:OPENAI_API_KEY = 'your-key'` in PowerShell or `export OPENAI_API_KEY='your-key'` on macOS/Linux. Use the variable for your provider from the table below. Keep keys out of `models.json` and Git. For Compose, use a local `.env` file based on `.env.example`.
+3. Restart the server and open **Model settings**. Confirm your chosen alias is shown as **Endpoint configured**. Create a project in **Live · providers** mode, select that lead alias, and review the generated plan before approving it.
+4. To compare models, use comma-separated aliases in **Model settings** for each specialist. Empty role fields inherit the server routes, with the lead as a fallback.
 
 | Adapter | Credentials or configuration |
 |---|---|
@@ -100,7 +123,7 @@ In PowerShell, set `$env:RG_WORKER_IMAGE='researchgenius-worker:local'` before s
 docker compose up --build
 ```
 
-Access the same loopback URL. The named volume persists data. For real provider routes, set `RG_DOCKER_MODEL_CONFIG=./models.json` and supply provider variables via the Compose environment. The Compose service is configured for demo arithmetic and generates reviewable artifacts. Use the standalone workflow above to execute approved generated artifacts. The application container has no Docker socket.
+Docker Compose requires Docker with Linux containers. Open [http://127.0.0.1:8765](http://127.0.0.1:8765) after startup. Use `docker compose down` to stop the service. The named volume preserves your research data. For real provider routes, set `RG_DOCKER_MODEL_CONFIG=./models.json` and supply provider variables via the Compose environment. The Compose service is configured for demo arithmetic and generates reviewable artifacts. Use the standalone workflow above to execute approved generated artifacts. The application container has no Docker socket.
 
 ## Extending the platform
 
